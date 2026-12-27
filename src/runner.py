@@ -52,13 +52,17 @@ def endpoint(provider):
 
 def call_model(provider, model, messages):
     url, key = endpoint(provider)
+    body = {"model": model, "messages": messages,
+            "temperature": 0, "max_tokens": MAX_TOKENS}
+    # PREREG §3 requires non-reasoning models: turn off Qwen3 thinking.
+    if provider == "cloudflare" and "qwen3" in model.lower():
+        body["chat_template_kwargs"] = {"enable_thinking": False}
     for attempt in range(RETRIES + 1):
         try:
             r = requests.post(
                 url,
                 headers={"Authorization": f"Bearer {key}"},
-                json={"model": model, "messages": messages,
-                      "temperature": 0, "max_tokens": MAX_TOKENS},
+                json=body,
                 timeout=300,
             )
             r.raise_for_status()
@@ -66,6 +70,9 @@ def call_model(provider, model, messages):
             choice = data["choices"][0]
             return {
                 "response": choice["message"]["content"],
+                # Should be empty; anything here means the model was thinking.
+                "hidden_reasoning": choice["message"].get("reasoning")
+                                    or choice["message"].get("reasoning_content"),
                 "finish_reason": choice["finish_reason"],  # "length" = truncated
                 "input_tokens": data["usage"]["prompt_tokens"],
                 "output_tokens": data["usage"]["completion_tokens"],
