@@ -1,0 +1,11 @@
+# Required for src/evaluate.py and src/compliance.py (Python >= 3.10).
+# Install from the project root: python -m pip install -r requirements.txt
+
+math-verify[antlr4_13_2]==0.9.0
+
+# Optional: enable only when running the secondary fastText language check
+# with a local language-identification model.
+# fasttext-wheel
+
+# Add runner.py, notebook, and tokenizer-profiler dependencies here once
+# their actual imports and versions have been confirmed.
