@@ -18,7 +18,7 @@ Fixed before the main run. Changes are allowed only where marked (§10).
 - Fallback: if the pilot shows language compliance below 80% for a condition, the system prompt switches to the target language for all conditions. This is logged and reported as part of the prompting strategy.
 
 ## 3. Models and decoding
-- Three non-reasoning models: one Qwen-family, one Llama-family, one small (~8B). Exact versions are fixed after the pilot and logged.
+- Three non-reasoning models: one Qwen-family, one Llama-family, one small (~8B). Exact versions are fixed after the pilot and logged. Qwen3 models are hybrid: thinking is turned off (`enable_thinking=false`), and the system prompt is not changed.
 - Main run: temperature 0, one sample per item.
 - `max_tokens`: the same cap for all conditions (default 2048).
 
