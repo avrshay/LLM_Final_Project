@@ -1,6 +1,6 @@
 # Pre-registration
 
-Fixed before the main run. Changes are allowed only where marked, and each one is logged at the bottom with a date and reason.
+Fixed before the main run. Changes are allowed only where marked (§10).
 
 ## 1. Data
 - Dataset: AlephBench `gsm8k_heb` (984 items), file `gsm8k_heb_split.csv`.
@@ -14,7 +14,7 @@ Fixed before the main run. Changes are allowed only where marked, and each one i
 - `DIRECT`: answer only, no reasoning.
 - Baseline: `HE-full`.
 - Every condition receives a Hebrew question and a system prompt written in Hebrew, specifying the requested reasoning language and reasoning style. The final answer is returned in a fixed numeric format using `\boxed{}`.
-- Each condition also includes one solved example (1-shot) in the requested reasoning language and style, and prefill where the API supports it.
+- Each condition also includes one solved example (1-shot) in the requested reasoning language and style. Prefill is off for the pilot. If compliance is poor, it may be turned on for all conditions of a model at once.
 - Fallback: if the pilot shows language compliance below 80% for a condition, the system prompt switches to the target language for all conditions. This is logged and reported as part of the prompting strategy.
 
 ## 3. Models and decoding
@@ -65,8 +65,3 @@ Fixed before the main run. Changes are allowed only where marked, and each one i
 
 ## 10. Changes allowed after the pilot
 Only these may change: prompts, model versions, `max_tokens`, the system-prompt fallback in §2, and the compliance thresholds in §5 (only if a manual check of 20 responses shows more than 2 misclassified).
-
-## Change log
-| Date | Change | Reason |
-|---|---|---|
-| | | |
