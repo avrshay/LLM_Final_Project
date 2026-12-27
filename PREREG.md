@@ -1,72 +1,116 @@
-# Pre-registration
+# Prompt configuration for the reasoning-language / telegraphic-reasoning experiment.
+# See PREREG.md §2. The system prompt is in Hebrew and identical across conditions.
+# Only `instruction`, `example_answer` and `prefill` change between conditions.
+#
+# Conversation layout:
+#   system    -> system_template with {instruction} filled in.
+#                Use str.replace("{instruction}", ...), not str.format():
+#                the template contains \boxed{}, which format() would break on.
+#   user      -> example_question
+#   assistant -> example_answer
+#   user      -> the dataset question
+#   assistant -> prefill (only if not null). Default: null in all conditions.
+#
+# Prefill is off for the pilot (PREREG.md §2). If compliance is poor, it may be
+# turned on for all conditions of a model at once, and the change is logged.
+# Values to use then:
+#   HE-*: "פתרון:"   EN-*: "Solution:"   ZH-*: "解："   EQ: null
+#   DIRECT: "\\boxed{"  (the model then outputs e.g. "25}"; prepend "\boxed{"
+#           before extracting the answer)
 
-Fixed before the main run. Changes are allowed only where marked, and each one is logged at the bottom with a date and reason.
+version: 1
 
-## 1. Data
-- Dataset: AlephBench `gsm8k_heb` (984 items), file `gsm8k_heb_split.csv`.
-- `split`: random 600 train / 384 test, seed 42.
-- `small_scale_split`: nested 183 train / 117 test, seed 43. The rest are `excluded`.
-- The test set is not inspected until the final evaluation. The pilot uses 20 train items only.
+system_template: |-
+  אתה פותר בעיות מתמטיקה מילוליות. קרא את הבעיה ופתור אותה.
+  {instruction}
+  בסוף התשובה כתוב את התשובה הסופית כמספר בלבד בתוך \boxed{}, למשל \boxed{17}. אל תכתוב יחידות בתוך \boxed{}.
 
-## 2. Conditions
-- Reasoning: {HE, EN, ZH} × {full, terse} = 6 conditions.
-- `EQ`: equation-only reasoning.
-- `DIRECT`: answer only, no reasoning.
-- Baseline: `HE-full`.
-- Every condition receives a Hebrew question and a system prompt written in Hebrew, specifying the requested reasoning language and reasoning style. The final answer is returned in a fixed numeric format using `\boxed{}`.
-- Each condition also includes one solved example (1-shot) in the requested reasoning language and style, and prefill where the API supports it.
-- Fallback: if the pilot shows language compliance below 80% for a condition, the system prompt switches to the target language for all conditions. This is logged and reported as part of the prompting strategy.
+# Written from scratch; not taken from gsm8k_heb (checked against all 984 items).
+example_question: |-
+  לדני יש 5 שקיות, ובכל שקית יש 4 תפוחים. הוא נתן לחבר 3 תפוחים, ואחר כך קנה עוד 2 שקיות. כמה תפוחים יש לדני עכשיו?
 
-## 3. Models and decoding
-- Three non-reasoning models: one Qwen-family, one Llama-family, one small (~8B). Exact versions are fixed after the pilot and logged.
-- Main run: temperature 0, one sample per item.
-- `max_tokens`: the same cap for all conditions (default 2048).
+example_gold: 25
 
-## 4. Correctness
-- Prediction: the last `\boxed{}` in the response.
-- Primary metric (strict): a missing `\boxed{}` counts as wrong.
-- Secondary metric (lenient): fall back to the last number in the response.
-- Gold: the final number in `gold` (the marker format is verified on the data).
-- Equivalence: `math-verify`.
-- A response truncated at `max_tokens` counts as wrong; the truncation rate is reported.
+conditions:
 
-## 5. Compliance
-**Language (HE/EN/ZH conditions).** Share of letters in the target script, computed over the reasoning text without digits, symbols, whitespace or `\boxed{}` content. Compliant if ≥ 80%. fastText is reported as a secondary check only.
+  HE-full:
+    language: he
+    style: full
+    instruction: |-
+      כתוב את שלבי הפתרון צעד אחר צעד בעברית בלבד, במשפטים מלאים.
+    prefill: null
+    example_answer: |-
+      פתרון: בכל שקית יש 4 תפוחים, ולדני יש 5 שקיות, ולכן בהתחלה יש לו 5 × 4 = 20 תפוחים. הוא נתן לחבר 3 תפוחים, ולכן נשארו לו 20 − 3 = 17 תפוחים. אחר כך הוא קנה עוד 2 שקיות, ובהן 2 × 4 = 8 תפוחים. בסך הכל יש לו עכשיו 17 + 8 = 25 תפוחים.
+      \boxed{25}
 
-**Compression success (terse conditions, all items).** Compression ratio = output tokens (terse) / output tokens (full), paired on the same item, model and language. Success if ratio ≤ 0.70.
+  HE-terse:
+    language: he
+    style: terse
+    instruction: |-
+      כתוב את שלבי הפתרון צעד אחר צעד בעברית בלבד, בסגנון טלגרפי: מילות מפתח וחישובים בלבד, בלי מילות קישור, בלי הסברים ובלי לחזור על השאלה. שמור כל חישוב.
+    prefill: null
+    example_answer: |-
+      פתרון: 5 שקיות × 4 = 20. נתן 3: 20 − 3 = 17. קנה 2 שקיות: 2 × 4 = 8. סה״כ: 17 + 8 = 25.
+      \boxed{25}
 
-**Style compliance (terse conditions, manual sample).** For each terse condition × model, 10 randomly sampled responses (seed 45). A response is telegraphic if it meets all three checks: (1) mostly fragments, not full sentences; (2) no connectives or explanatory prose ("therefore", "so we get", etc.); (3) no restating of the question. Both team members rate an overlapping set of 30 responses, and agreement is reported (Cohen's κ). Style compliance is descriptive and is not used to filter responses.
+  EN-full:
+    language: en
+    style: full
+    instruction: |-
+      כתוב את שלבי הפתרון צעד אחר צעד באנגלית בלבד, במשפטים מלאים.
+    prefill: null
+    example_answer: |-
+      Solution: Each bag has 4 apples and Danny has 5 bags, so at first he has 5 × 4 = 20 apples. He gave his friend 3 apples, so he has 20 − 3 = 17 apples left. Then he bought 2 more bags, which contain 2 × 4 = 8 apples. In total he now has 17 + 8 = 25 apples.
+      \boxed{25}
 
-**Intermediate-value coverage (proxy for step omission).** Coverage = share of the numbers in the gold solution that appear in the reasoning. A value can be missing without a step being skipped (e.g. `(5+3)×2=16` drops the 8 but keeps the step), so coverage is only a proxy. A terse response is flagged as a *possible omission* if, compared with the full response for the same item, it has both lower coverage and fewer arithmetic operators. Whether a step was actually omitted is decided in the manual failure analysis.
+  EN-terse:
+    language: en
+    style: terse
+    instruction: |-
+      כתוב את שלבי הפתרון צעד אחר צעד באנגלית בלבד, בסגנון טלגרפי: מילות מפתח וחישובים בלבד, בלי מילות קישור, בלי הסברים ובלי לחזור על השאלה. שמור כל חישוב.
+    prefill: null
+    example_answer: |-
+      Solution: 5 bags × 4 = 20. Gave 3: 20 − 3 = 17. Bought 2 bags: 2 × 4 = 8. Total: 17 + 8 = 25.
+      \boxed{25}
 
-**EQ.** Compliant if letters make up ≤ 25% of non-space characters.
+  ZH-full:
+    language: zh
+    style: full
+    instruction: |-
+      כתוב את שלבי הפתרון צעד אחר צעד בסינית מפושטת (Simplified Chinese) בלבד, במשפטים מלאים.
+    prefill: null
+    example_answer: |-
+      解：每袋有4个苹果，丹尼有5袋，所以他一开始有 5 × 4 = 20 个苹果。他给了朋友3个苹果，所以还剩 20 − 3 = 17 个苹果。然后他又买了2袋，里面有 2 × 4 = 8 个苹果。所以他现在一共有 17 + 8 = 25 个苹果。
+      \boxed{25}
 
-## 6. Cost–accuracy criterion
-- Primary cost: total tokens (input + output) per item, including the system prompt and the example.
-- Secondary cost: output tokens only.
-- Non-inferiority: the lower bound of the 95% bootstrap CI of Δaccuracy vs `HE-full` is > −3 pp.
-- Meaningful saving: total tokens reduced by ≥ 30% vs `HE-full`.
-- A condition is **worth it** only if it is non-inferior **and** achieves a meaningful saving.
-- With n = 117, most results are expected to be inconclusive. This is reported; the margin is not changed.
+  ZH-terse:
+    language: zh
+    style: terse
+    instruction: |-
+      כתוב את שלבי הפתרון צעד אחר צעד בסינית מפושטת (Simplified Chinese) בלבד, בסגנון טלגרפי: מילות מפתח וחישובים בלבד, בלי מילות קישור, בלי הסברים ובלי לחזור על השאלה. שמור כל חישוב.
+    prefill: null
+    example_answer: |-
+      解：5袋 × 4 = 20。送出3：20 − 3 = 17。买2袋：2 × 4 = 8。合计：17 + 8 = 25。
+      \boxed{25}
 
-## 7. Statistics
-- Primary tests: 7 conditions vs `HE-full` × 3 models = 21 exact McNemar tests on accuracy, with Holm correction at α = 0.05.
-- Token differences: bootstrap 95% CI (10,000 resamples) of the mean paired ratio.
-- Slices (difficulty, problem length, model) are exploratory and uncorrected. They are not used for primary claims.
+  EQ:
+    language: null
+    style: equations
+    instruction: |-
+      כתוב את הפתרון כרצף של חישובים וביטויים מתמטיים בלבד, בלי מילים.
+    prefill: null
+    example_answer: |-
+      5 × 4 = 20
+      20 − 3 = 17
+      2 × 4 = 8
+      17 + 8 = 25
+      \boxed{25}
 
-## 8. Missing data and non-compliance
-- API errors: retry up to 3 times. If the call still fails, the item is dropped from all conditions for that model, and the count is reported.
-- Primary analysis includes all responses. Secondary analysis uses compliant responses only, where compliant means language compliance and, for terse conditions, compression success. Style compliance is measured on a sample only, so it is not used for this filter.
-
-## 9. Adaptive router (phase 2)
-- Built on train only, using difficulty features (question length, count of numbers, keywords, optional cheap probe) and the model.
-- Rule: for each model × difficulty bin, pick the cheapest condition that meets the criterion in §6 on train.
-- Evaluated once on test, against always-`HE-full`, always-cheapest, random choice and an oracle. Probe tokens count toward the router's cost.
-
-## 10. Changes allowed after the pilot
-Only these may change: prompts, model versions, `max_tokens`, the system-prompt fallback in §2, and the compliance thresholds in §5 (only if a manual check of 20 responses shows more than 2 misclassified).
-
-## Change log
-| Date | Change | Reason |
-|---|---|---|
-| | | |
+  DIRECT:
+    language: null
+    style: direct
+    instruction: |-
+      כתוב רק את התשובה הסופית, בלי חישובים ובלי הסברים.
+    prefill: null
+    example_answer: |-
+      \boxed{25}
