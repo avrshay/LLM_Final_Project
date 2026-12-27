@@ -1,9 +1,15 @@
 """Send every item x condition to one model and save the responses (PREREG.md §2, §3, §8).
 
+Each run gets its own folder under results/:
+    raw.jsonl           model responses, exactly as received
+    evaluated.jsonl     + extracted answer and correctness (evaluate.py)
+    analysis_ready.csv  + compliance checks (compliance.py); opens in Excel
+
 Usage:  python src/runner.py --provider groq --model <name> --split train --limit 20
 .env:   GROQ_API_KEY, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID
 """
 import argparse
+import glob
 import json
 import os
 from pathlib import Path
@@ -12,6 +18,9 @@ import pandas as pd
 import requests
 import yaml
 from dotenv import load_dotenv
+
+import compliance
+import evaluate
 
 ROOT = Path(__file__).resolve().parent.parent
 MAX_TOKENS = 2048
@@ -86,16 +95,19 @@ def main():
 
     name = f"{args.model.replace('/', '_').replace(':', '_')}_{args.split}"
     run = 1
-    while (out := ROOT / "results" / f"{name}_run{run}.jsonl").exists():
+    while (run_dir := ROOT / "results" / f"{name}_run{run}").exists():
         run += 1
-    print(f"writing to {out}")
-    # "x": never overwrite an existing results file
-    with open(out, "x", encoding="utf-8") as f:
+    run_dir.mkdir(parents=True)  # a new folder per run: nothing is overwritten
+    raw = run_dir / "raw.jsonl"
+    print(f"writing to {run_dir}")
+    with open(raw, "x", encoding="utf-8") as f:
         for item_id, row in items.iterrows():
             for name, cond in cfg["conditions"].items():
                 result = call_model(args.provider, args.model, build_messages(cfg, cond, row["query"]))
                 record = {
                     "item_id": int(item_id),
+                    "split": args.split,
+                    "question": row["query"],
                     "model": args.model,
                     "condition": name,
                     "prefill": cond["prefill"],
@@ -105,6 +117,13 @@ def main():
                 f.write(json.dumps(record, ensure_ascii=False) + "\n")
                 f.flush()
             print(f"item {item_id} done")
+
+    evaluated = run_dir / "evaluated.jsonl"
+    if evaluate.main(["--input", glob.escape(str(raw)), "--output", str(evaluated)]):
+        raise SystemExit("evaluation failed; raw.jsonl is saved")
+    if compliance.main(["--input", glob.escape(str(evaluated)),
+                        "--output", str(run_dir / "analysis_ready.csv")]):
+        raise SystemExit("compliance failed; raw.jsonl and evaluated.jsonl are saved")
 
 
 if __name__ == "__main__":

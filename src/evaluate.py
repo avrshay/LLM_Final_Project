@@ -202,6 +202,11 @@ def _as_fraction(value: str) -> Fraction:
     return Fraction(value.replace(" ", ""))
 
 
+# math-verify's timeout starts a subprocess that fails on Windows, and every
+# answer then parses as empty. Only short isolated answers are parsed here.
+NO_TIMEOUT = sys.platform == "win32"
+
+
 @lru_cache(maxsize=1)
 def _load_math_verify():
     try:
@@ -228,6 +233,7 @@ def _parse_math(value: str):
         extraction_config=[LatexConfig(), ExprConfig()],
         fallback_mode="no_fallback",
         extraction_mode="first_match",
+        **({"parsing_timeout": None} if NO_TIMEOUT else {}),
     )
 
 
@@ -257,7 +263,8 @@ def mathematically_equivalent(
     if prediction is None:
         return False
     actual = _parse_math(prediction)
-    return bool(actual and verify(expected, actual))
+    options = {"timeout_seconds": None} if NO_TIMEOUT else {}
+    return bool(actual and verify(expected, actual, **options))
 
 
 # Alternative name often used in notebooks.
@@ -361,7 +368,9 @@ def write_records(records: list[dict[str, Any]], path: str | Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     temp = path.with_name(path.name + ".tmp")
     try:
-        with temp.open("w", encoding="utf-8", newline="") as stream:
+        # The BOM lets Excel show Hebrew and Chinese correctly in CSV files.
+        encoding = "utf-8-sig" if path.suffix.lower() == ".csv" else "utf-8"
+        with temp.open("w", encoding=encoding, newline="") as stream:
             if path.suffix.lower() == ".csv":
                 names = list(dict.fromkeys(k for row in records for k in row))
                 writer = csv.DictWriter(stream, fieldnames=names)
@@ -386,8 +395,10 @@ def build_dataset_index(
     gold_field: str | None = None,
 ) -> dict[str, Any]:
     index: dict[str, Any] = {}
-    for row in read_records(dataset):
+    for row_number, row in enumerate(read_records(dataset)):
         item_id = first_present(row, (id_field,) if id_field else ID_FIELDS)
+        if item_id is None and not id_field:
+            item_id = row_number  # no ID column: runner.py uses the 0-based row number
         gold = first_present(row, (gold_field,) if gold_field else
                              ("gold", "gold_solution", "solution", "ground_truth", "answer", "gold_answer"))
         if item_id is None or gold is None:

@@ -56,6 +56,7 @@ except ImportError:
 
 Language = Literal["he", "en", "zh"]
 LANGUAGE_THRESHOLD = 0.80
+MIN_LANGUAGE_LETTERS = 10  # fewer letters: no linguistic content (N/A)
 COMPRESSION_THRESHOLD = 0.70
 EQ_LETTER_THRESHOLD = 0.25
 PREFIX_RE = re.compile(r"^\s*(?:פתרון\s*[:：]|solution\s*[:：]|解\s*[:：])\s*",
@@ -141,8 +142,8 @@ def language_compliance(
     total = sum(distribution.values())
     count = distribution[target]
     ratio = count / total if total else None
-    return LanguageResult(count, total, ratio, ratio >= threshold if ratio is not None
-                          else None, distribution)
+    compliant = ratio >= threshold if total >= MIN_LANGUAGE_LETTERS else None
+    return LanguageResult(count, total, ratio, compliant, distribution)
 
 
 check_language_compliance = language_compliance
@@ -369,7 +370,7 @@ def apply_compliance(
                    compression_threshold=compression_threshold, eq_threshold=eq_threshold,
                    target_script_letters=None, all_script_letters=None,
                    script_distribution=None, language_ratio=None, language_assessable=None,
-                   language_compliant=None, fasttext_language=None, fasttext_confidence=None,
+                   language_compliant=None, language_status=None, fasttext_language=None, fasttext_confidence=None,
                    fasttext_agrees=None, eq_letter_ratio=None, eq_compliant=None,
                    direct_compliant=None, arithmetic_operator_count=None,
                    intermediate_reference_count=None, intermediate_covered_count=None,
@@ -391,9 +392,9 @@ def apply_compliance(
                 row.update(target_script_letters=lang.target_letters,
                            all_script_letters=lang.total_letters,
                            script_distribution=lang.distribution, language_ratio=lang.ratio,
-                           language_assessable=lang.ratio is not None,
-                           # No letters cannot satisfy a required reasoning language.
-                           language_compliant=bool(lang.compliant))
+                           language_assessable=lang.compliant is not None,
+                           language_compliant=lang.compliant,  # None = N/A
+                           language_status={True: "pass", False: "fail", None: "na"}[lang.compliant])
                 if fasttext_model is not None:
                     detected, confidence = detect_language_fasttext(reasoning, fasttext_model)
                     row.update(fasttext_language=detected, fasttext_confidence=confidence,
@@ -440,13 +441,16 @@ def apply_compliance(
         if row["compliance_reasoning"] is None:
             continue
         style = row["reasoning_style"]
+        # N/A language breaks no instruction, so it counts as compliant here.
+        # Filter on language_status == "na" for the sensitivity analysis.
+        language_ok = row["language_status"] != "fail"
         if style == "full":
-            row["protocol_compliant"] = row["language_compliant"]
+            row["protocol_compliant"] = language_ok
         elif style == "terse":
-            row["protocol_compliant"] = (
-                bool(row["language_compliant"] and row["compression_success"])
-                if row["compression_success"] is not None else None
-            )
+            # Without a paired full response compression is unknown: None.
+            compressed = row["compression_success"]
+            row["protocol_compliant"] = (False if not language_ok or compressed is False
+                                         else None if compressed is None else True)
         elif style == "equations":
             row["protocol_compliant"] = row["eq_compliant"]
         else:
@@ -471,11 +475,13 @@ def _load_questions(path: str | None, id_field: str | None = None,
     if path is None:
         return {}
     result = {}
-    for row in read_inputs([path]):
+    for row_number, row in enumerate(read_inputs([path])):
         item = first_present(row, (id_field,) if id_field else
                              ("item_id", "question_id", "id", "idx", "index"))
+        if item is None and not id_field:
+            item = row_number  # no ID column: runner.py uses the 0-based row number
         question = first_present(row, (question_field,) if question_field else
-                                 ("question", "question_he", "problem", "input", "text"))
+                                 ("question", "question_he", "query", "problem", "input", "text"))
         if item is None or question is None:
             raise ValueError("Manual dataset needs item ID and question columns. "
                              "Set --manual-id-field/--manual-question-field.")

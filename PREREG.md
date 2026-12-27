@@ -31,7 +31,7 @@ Fixed before the main run. Changes are allowed only where marked (§10).
 - A response truncated at `max_tokens` counts as wrong; the truncation rate is reported.
 
 ## 5. Compliance
-**Language (HE/EN/ZH conditions).** Share of letters in the target script, computed over the reasoning text without digits, symbols, whitespace or `\boxed{}` content. Compliant if ≥ 80%. fastText is reported as a secondary check only.
+**Language (HE/EN/ZH conditions).** Share of letters in the target script, computed over the reasoning text without digits, symbols, whitespace or `\boxed{}` content. Compliant if ≥ 80%. A response with fewer than 10 letters has no linguistic content and is N/A: it is neither compliant nor non-compliant, and is left out of the compliance rate (including the §2 fallback). fastText is reported as a secondary check only.
 
 **Compression success (terse conditions, all items).** Compression ratio = output tokens (terse) / output tokens (full), paired on the same item, model and language. Success if ratio ≤ 0.70.
 
@@ -56,7 +56,7 @@ Fixed before the main run. Changes are allowed only where marked (§10).
 
 ## 8. Missing data and non-compliance
 - API errors: retry up to 3 times. If the call still fails, the item is dropped from all conditions for that model, and the count is reported.
-- Primary analysis includes all responses. Secondary analysis uses compliant responses only, where compliant means language compliance and, for terse conditions, compression success. Style compliance is measured on a sample only, so it is not used for this filter.
+- Primary analysis includes all responses. Secondary analysis uses compliant responses only, where compliant means language compliance and, for terse conditions, compression success. Style compliance is measured on a sample only, so it is not used for this filter. A response whose language is N/A (§5) passes the language check, so it is included if its other checks pass. The secondary analysis is run twice, with and without the N/A responses, and any difference in conclusions is reported.
 
 ## 9. Adaptive router (phase 2)
 - Built on train only, using difficulty features (question length, count of numbers, keywords, optional cheap probe) and the model.
