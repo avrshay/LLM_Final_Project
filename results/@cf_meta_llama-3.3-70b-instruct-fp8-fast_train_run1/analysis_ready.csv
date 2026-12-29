@@ -1,0 +1,137 @@
+﻿item_id,split,question,model,condition,prefill,gold,response,hidden_reasoning,finish_reason,input_tokens,output_tokens,reasoning_tokens,latency_sec,error,source_file,phase,sample_id,response_complete,api_failed,truncated,total_tokens,api_total_tokens,token_usage_missing,token_total_mismatch,verifier_backend,gold_raw,prediction_strict,prediction_lenient,gold_answer,correct_strict,correct_lenient,has_boxed,reasoning,boxed_status,gold_parse_method,eligible_primary,exclusion_reason,target_language,reasoning_style,compliance_reasoning,language_threshold,compression_threshold,eq_threshold,target_script_letters,all_script_letters,script_distribution,language_ratio,language_assessable,language_compliant,language_status,fasttext_language,fasttext_confidence,fasttext_agrees,eq_letter_ratio,eq_compliant,direct_compliant,arithmetic_operator_count,intermediate_reference_count,intermediate_covered_count,intermediate_value_coverage,intermediate_reference_values,intermediate_covered_values,intermediate_missing_values,paired_full_output_tokens,paired_full_coverage,paired_full_truncated,compression_ratio,compression_success,terse_compliant,intermediate_coverage_delta,intermediate_coverage_drop,paired_full_arithmetic_operator_count,arithmetic_operator_delta,step_omission_proxy,manual_style_compliant,protocol_compliant
+2,train,"הגילים של דני ואלון הם ביחס של 7:11. אם סך הגילים שלהם כעת הוא 162, חשבו את הגיל של אלון בעוד 10 שנים.",@cf/meta/llama-3.3-70b-instruct-fp8-fast,HE-full,,"סך היחס המייצג את הגילאים שלהם הוא 7+11= <<7+11=18>>18
+מכיוון שהחלק של היחס המייצג את גילו של אלון הוא 11/18, הגיל הנוכחי של אלון הוא 11/18*162 = <<11/18*162=99>>99
+אם אלון כרגע בן 99, בעוד 10 שנים הוא יהיה בן 99+10 = <<99+10=109>>109
+#### 109","פתרון: נניח שגילו של דני הוא 7x, וגילו של אלון הוא 11x, כאשר x הוא מספר. אם סך הגילים שלהם כעת הוא 162, אז 7x + 11x = 162, ולכן 18x = 162, ולכן x = 9. גילו של אלון הוא 11x = 11 × 9 = 99, ולכן בעוד 10 שנים גילו יהיה 99 + 10 = 109.
+\boxed{109}",,stop,675,205,,3.967,,C:\Users\shaya\OneDrive\שולחן העבודה\מודלי שפה גדולים\פרויקט מעשי\LLM_Final_Project\results\@cf_meta_llama-3.3-70b-instruct-fp8-fast_train_run1\raw.jsonl,train,0,"פתרון: נניח שגילו של דני הוא 7x, וגילו של אלון הוא 11x, כאשר x הוא מספר. אם סך הגילים שלהם כעת הוא 162, אז 7x + 11x = 162, ולכן 18x = 162, ולכן x = 9. גילו של אלון הוא 11x = 11 × 9 = 99, ולכן בעוד 10 שנים גילו יהיה 99 + 10 = 109.
+\boxed{109}",False,False,880,,False,,math-verify,"סך היחס המייצג את הגילאים שלהם הוא 7+11= <<7+11=18>>18
+מכיוון שהחלק של היחס המייצג את גילו של אלון הוא 11/18, הגיל הנוכחי של אלון הוא 11/18*162 = <<11/18*162=99>>99
+אם אלון כרגע בן 99, בעוד 10 שנים הוא יהיה בן 99+10 = <<99+10=109>>109
+#### 109",109,109,109,True,True,True,"פתרון: נניח שגילו של דני הוא 7x, וגילו של אלון הוא 11x, כאשר x הוא מספר. אם סך הגילים שלהם כעת הוא 162, אז 7x + 11x = 162, ולכן 18x = 162, ולכן x = 9. גילו של אלון הוא 11x = 11 × 9 = 99, ולכן בעוד 10 שנים גילו יהיה 99 + 10 = 109.",valid,marker,True,,he,full,"נניח שגילו של דני הוא 7x, וגילו של אלון הוא 11x, כאשר x הוא מספר. אם סך הגילים שלהם כעת הוא 162, אז 7x + 11x = 162, ולכן 18x = 162, ולכן x = 9. גילו של אלון הוא 11x = 11 × 9 = 99, ולכן בעוד 10 שנים גילו יהיה 99 + 10 = 109.",0.8,0.7,0.25,105,113,"{""he"": 105, ""en"": 8, ""zh"": 0, ""other"": 0}",0.9292035398230089,True,True,pass,,,,,,,3,8,6,0.75,"[""11/18"", ""7"", ""10"", ""11"", ""18"", ""99"", ""109"", ""162""]","[""7"", ""10"", ""11"", ""18"", ""99"", ""162""]","[""11/18"", ""109""]",,,,,,,,,,,,,True
+2,train,"הגילים של דני ואלון הם ביחס של 7:11. אם סך הגילים שלהם כעת הוא 162, חשבו את הגיל של אלון בעוד 10 שנים.",@cf/meta/llama-3.3-70b-instruct-fp8-fast,HE-terse,,"סך היחס המייצג את הגילאים שלהם הוא 7+11= <<7+11=18>>18
+מכיוון שהחלק של היחס המייצג את גילו של אלון הוא 11/18, הגיל הנוכחי של אלון הוא 11/18*162 = <<11/18*162=99>>99
+אם אלון כרגע בן 99, בעוד 10 שנים הוא יהיה בן 99+10 = <<99+10=109>>109
+#### 109","7 + 11 = 18. 162 ÷ 18 = 9. 11 × 9 = 99. 99 + 10 = 109.
+\boxed{109}",,stop,613,42,,1.494,,C:\Users\shaya\OneDrive\שולחן העבודה\מודלי שפה גדולים\פרויקט מעשי\LLM_Final_Project\results\@cf_meta_llama-3.3-70b-instruct-fp8-fast_train_run1\raw.jsonl,train,0,"7 + 11 = 18. 162 ÷ 18 = 9. 11 × 9 = 99. 99 + 10 = 109.
+\boxed{109}",False,False,655,,False,,math-verify,"סך היחס המייצג את הגילאים שלהם הוא 7+11= <<7+11=18>>18
+מכיוון שהחלק של היחס המייצג את גילו של אלון הוא 11/18, הגיל הנוכחי של אלון הוא 11/18*162 = <<11/18*162=99>>99
+אם אלון כרגע בן 99, בעוד 10 שנים הוא יהיה בן 99+10 = <<99+10=109>>109
+#### 109",109,109,109,True,True,True,7 + 11 = 18. 162 ÷ 18 = 9. 11 × 9 = 99. 99 + 10 = 109.,valid,marker,True,,he,terse,7 + 11 = 18. 162 ÷ 18 = 9. 11 × 9 = 99. 99 + 10 = 109.,0.8,0.7,0.25,0,0,"{""he"": 0, ""en"": 0, ""zh"": 0, ""other"": 0}",,False,,na,,,,,,,4,8,6,0.75,"[""11/18"", ""7"", ""10"", ""11"", ""18"", ""99"", ""109"", ""162""]","[""7"", ""10"", ""11"", ""18"", ""99"", ""162""]","[""11/18"", ""109""]",205,0.75,False,0.2048780487804878,True,True,0.0,0,3,1,False,,True
+2,train,"הגילים של דני ואלון הם ביחס של 7:11. אם סך הגילים שלהם כעת הוא 162, חשבו את הגיל של אלון בעוד 10 שנים.",@cf/meta/llama-3.3-70b-instruct-fp8-fast,EN-full,,"סך היחס המייצג את הגילאים שלהם הוא 7+11= <<7+11=18>>18
+מכיוון שהחלק של היחס המייצג את גילו של אלון הוא 11/18, הגיל הנוכחי של אלון הוא 11/18*162 = <<11/18*162=99>>99
+אם אלון כרגע בן 99, בעוד 10 שנים הוא יהיה בן 99+10 = <<99+10=109>>109
+#### 109","To solve this problem, we need to first find the current ages of Danny and Alon. 
+Let's assume the common ratio between their ages is x, so Danny's age is 7x and Alon's age is 11x. 
+We know that the sum of their ages is 162, so we can write the equation 7x + 11x = 162. 
+Combining like terms, we get 18x = 162. 
+Dividing both sides by 18, we find x = 9. 
+Now that we know x, we can find Alon's current age: 11x = 11 * 9 = 99. 
+To find Alon's age in 10 years, we add 10 to his current age: 99 + 10 = 109.
+The answer is \boxed{109}",,stop,538,179,,3.623,,C:\Users\shaya\OneDrive\שולחן העבודה\מודלי שפה גדולים\פרויקט מעשי\LLM_Final_Project\results\@cf_meta_llama-3.3-70b-instruct-fp8-fast_train_run1\raw.jsonl,train,0,"To solve this problem, we need to first find the current ages of Danny and Alon. 
+Let's assume the common ratio between their ages is x, so Danny's age is 7x and Alon's age is 11x. 
+We know that the sum of their ages is 162, so we can write the equation 7x + 11x = 162. 
+Combining like terms, we get 18x = 162. 
+Dividing both sides by 18, we find x = 9. 
+Now that we know x, we can find Alon's current age: 11x = 11 * 9 = 99. 
+To find Alon's age in 10 years, we add 10 to his current age: 99 + 10 = 109.
+The answer is \boxed{109}",False,False,717,,False,,math-verify,"סך היחס המייצג את הגילאים שלהם הוא 7+11= <<7+11=18>>18
+מכיוון שהחלק של היחס המייצג את גילו של אלון הוא 11/18, הגיל הנוכחי של אלון הוא 11/18*162 = <<11/18*162=99>>99
+אם אלון כרגע בן 99, בעוד 10 שנים הוא יהיה בן 99+10 = <<99+10=109>>109
+#### 109",109,109,109,True,True,True,"To solve this problem, we need to first find the current ages of Danny and Alon. 
+Let's assume the common ratio between their ages is x, so Danny's age is 7x and Alon's age is 11x. 
+We know that the sum of their ages is 162, so we can write the equation 7x + 11x = 162. 
+Combining like terms, we get 18x = 162. 
+Dividing both sides by 18, we find x = 9. 
+Now that we know x, we can find Alon's current age: 11x = 11 * 9 = 99. 
+To find Alon's age in 10 years, we add 10 to his current age: 99 + 10 = 109.
+The answer is",valid,marker,True,,en,full,"To solve this problem, we need to first find the current ages of Danny and Alon. 
+Let's assume the common ratio between their ages is x, so Danny's age is 7x and Alon's age is 11x. 
+We know that the sum of their ages is 162, so we can write the equation 7x + 11x = 162. 
+Combining like terms, we get 18x = 162. 
+Dividing both sides by 18, we find x = 9. 
+Now that we know x, we can find Alon's current age: 11x = 11 * 9 = 99. 
+To find Alon's age in 10 years, we add 10 to his current age: 99 + 10 = 109.
+The answer is",0.8,0.7,0.25,329,329,"{""he"": 0, ""en"": 329, ""zh"": 0, ""other"": 0}",1.0,True,True,pass,,,,,,,3,8,6,0.75,"[""11/18"", ""7"", ""10"", ""11"", ""18"", ""99"", ""109"", ""162""]","[""7"", ""10"", ""11"", ""18"", ""99"", ""162""]","[""11/18"", ""109""]",,,,,,,,,,,,,True
+2,train,"הגילים של דני ואלון הם ביחס של 7:11. אם סך הגילים שלהם כעת הוא 162, חשבו את הגיל של אלון בעוד 10 שנים.",@cf/meta/llama-3.3-70b-instruct-fp8-fast,EN-terse,,"סך היחס המייצג את הגילאים שלהם הוא 7+11= <<7+11=18>>18
+מכיוון שהחלק של היחס המייצג את גילו של אלון הוא 11/18, הגיל הנוכחי של אלון הוא 11/18*162 = <<11/18*162=99>>99
+אם אלון כרגע בן 99, בעוד 10 שנים הוא יהיה בן 99+10 = <<99+10=109>>109
+#### 109","7 + 11 = 18. 162 ÷ 18 = 9. 11 × 9 = 99. 99 + 10 = 109.
+\boxed{109}",,stop,588,42,,1.484,,C:\Users\shaya\OneDrive\שולחן העבודה\מודלי שפה גדולים\פרויקט מעשי\LLM_Final_Project\results\@cf_meta_llama-3.3-70b-instruct-fp8-fast_train_run1\raw.jsonl,train,0,"7 + 11 = 18. 162 ÷ 18 = 9. 11 × 9 = 99. 99 + 10 = 109.
+\boxed{109}",False,False,630,,False,,math-verify,"סך היחס המייצג את הגילאים שלהם הוא 7+11= <<7+11=18>>18
+מכיוון שהחלק של היחס המייצג את גילו של אלון הוא 11/18, הגיל הנוכחי של אלון הוא 11/18*162 = <<11/18*162=99>>99
+אם אלון כרגע בן 99, בעוד 10 שנים הוא יהיה בן 99+10 = <<99+10=109>>109
+#### 109",109,109,109,True,True,True,7 + 11 = 18. 162 ÷ 18 = 9. 11 × 9 = 99. 99 + 10 = 109.,valid,marker,True,,en,terse,7 + 11 = 18. 162 ÷ 18 = 9. 11 × 9 = 99. 99 + 10 = 109.,0.8,0.7,0.25,0,0,"{""he"": 0, ""en"": 0, ""zh"": 0, ""other"": 0}",,False,,na,,,,,,,4,8,6,0.75,"[""11/18"", ""7"", ""10"", ""11"", ""18"", ""99"", ""109"", ""162""]","[""7"", ""10"", ""11"", ""18"", ""99"", ""162""]","[""11/18"", ""109""]",179,0.75,False,0.2346368715083799,True,True,0.0,0,3,1,False,,True
+2,train,"הגילים של דני ואלון הם ביחס של 7:11. אם סך הגילים שלהם כעת הוא 162, חשבו את הגיל של אלון בעוד 10 שנים.",@cf/meta/llama-3.3-70b-instruct-fp8-fast,ZH-full,,"סך היחס המייצג את הגילאים שלהם הוא 7+11= <<7+11=18>>18
+מכיוון שהחלק של היחס המייצג את גילו של אלון הוא 11/18, הגיל הנוכחי של אלון הוא 11/18*162 = <<11/18*162=99>>99
+אם אלון כרגע בן 99, בעוד 10 שנים הוא יהיה בן 99+10 = <<99+10=109>>109
+#### 109","让我们一步一步地解决这个问题。
+首先，我们需要找到丹尼和阿龙现在的年龄。由于他们的年龄比是7:11，我们可以假设丹尼的年龄是7x，阿龙的年龄是11x。
+他们的年龄总和是162，所以我们可以写出一个等式：7x + 11x = 162。
+合并同类项，我们得到：18x = 162。
+两边除以18，我们得到：x = 9。
+现在我们知道x了，我们可以找到丹尼和阿龙现在的年龄。丹尼的年龄是7x = 7 * 9 = 63，阿龙的年龄是11x = 11 * 9 = 99。
+问题要求我们找出阿龙10年后的年龄。10年后，阿龙的年龄将是99 + 10 = 109。
+因此，答案是109。
+\boxed{109}",,stop,551,198,,8.695,,C:\Users\shaya\OneDrive\שולחן העבודה\מודלי שפה גדולים\פרויקט מעשי\LLM_Final_Project\results\@cf_meta_llama-3.3-70b-instruct-fp8-fast_train_run1\raw.jsonl,train,0,"让我们一步一步地解决这个问题。
+首先，我们需要找到丹尼和阿龙现在的年龄。由于他们的年龄比是7:11，我们可以假设丹尼的年龄是7x，阿龙的年龄是11x。
+他们的年龄总和是162，所以我们可以写出一个等式：7x + 11x = 162。
+合并同类项，我们得到：18x = 162。
+两边除以18，我们得到：x = 9。
+现在我们知道x了，我们可以找到丹尼和阿龙现在的年龄。丹尼的年龄是7x = 7 * 9 = 63，阿龙的年龄是11x = 11 * 9 = 99。
+问题要求我们找出阿龙10年后的年龄。10年后，阿龙的年龄将是99 + 10 = 109。
+因此，答案是109。
+\boxed{109}",False,False,749,,False,,math-verify,"סך היחס המייצג את הגילאים שלהם הוא 7+11= <<7+11=18>>18
+מכיוון שהחלק של היחס המייצג את גילו של אלון הוא 11/18, הגיל הנוכחי של אלון הוא 11/18*162 = <<11/18*162=99>>99
+אם אלון כרגע בן 99, בעוד 10 שנים הוא יהיה בן 99+10 = <<99+10=109>>109
+#### 109",109,109,109,True,True,True,"让我们一步一步地解决这个问题。
+首先，我们需要找到丹尼和阿龙现在的年龄。由于他们的年龄比是7:11，我们可以假设丹尼的年龄是7x，阿龙的年龄是11x。
+他们的年龄总和是162，所以我们可以写出一个等式：7x + 11x = 162。
+合并同类项，我们得到：18x = 162。
+两边除以18，我们得到：x = 9。
+现在我们知道x了，我们可以找到丹尼和阿龙现在的年龄。丹尼的年龄是7x = 7 * 9 = 63，阿龙的年龄是11x = 11 * 9 = 99。
+问题要求我们找出阿龙10年后的年龄。10年后，阿龙的年龄将是99 + 10 = 109。
+因此，答案是109。",valid,marker,True,,zh,full,"让我们一步一步地解决这个问题。
+首先，我们需要找到丹尼和阿龙现在的年龄。由于他们的年龄比是7:11，我们可以假设丹尼的年龄是7x，阿龙的年龄是11x。
+他们的年龄总和是162，所以我们可以写出一个等式：7x + 11x = 162。
+合并同类项，我们得到：18x = 162。
+两边除以18，我们得到：x = 9。
+现在我们知道x了，我们可以找到丹尼和阿龙现在的年龄。丹尼的年龄是7x = 7 * 9 = 63，阿龙的年龄是11x = 11 * 9 = 99。
+问题要求我们找出阿龙10年后的年龄。10年后，阿龙的年龄将是99 + 10 = 109。
+因此，答案是109。",0.8,0.7,0.25,160,169,"{""he"": 0, ""en"": 9, ""zh"": 160, ""other"": 0}",0.9467455621301775,True,True,pass,,,,,,,4,8,7,0.875,"[""11/18"", ""7"", ""10"", ""11"", ""18"", ""99"", ""109"", ""162""]","[""7"", ""10"", ""11"", ""18"", ""99"", ""109"", ""162""]","[""11/18""]",,,,,,,,,,,,,True
+2,train,"הגילים של דני ואלון הם ביחס של 7:11. אם סך הגילים שלהם כעת הוא 162, חשבו את הגיל של אלון בעוד 10 שנים.",@cf/meta/llama-3.3-70b-instruct-fp8-fast,ZH-terse,,"סך היחס המייצג את הגילאים שלהם הוא 7+11= <<7+11=18>>18
+מכיוון שהחלק של היחס המייצג את גילו של אלון הוא 11/18, הגיל הנוכחי של אלון הוא 11/18*162 = <<11/18*162=99>>99
+אם אלון כרגע בן 99, בעוד 10 שנים הוא יהיה בן 99+10 = <<99+10=109>>109
+#### 109","7 + 11 = 18，7/18 = 7/18 × 162 = 63，11/18 = 11/18 × 162 = 99，99 + 10 = 109。
+\boxed{109}",,stop,595,52,,2.039,,C:\Users\shaya\OneDrive\שולחן העבודה\מודלי שפה גדולים\פרויקט מעשי\LLM_Final_Project\results\@cf_meta_llama-3.3-70b-instruct-fp8-fast_train_run1\raw.jsonl,train,0,"7 + 11 = 18，7/18 = 7/18 × 162 = 63，11/18 = 11/18 × 162 = 99，99 + 10 = 109。
+\boxed{109}",False,False,647,,False,,math-verify,"סך היחס המייצג את הגילאים שלהם הוא 7+11= <<7+11=18>>18
+מכיוון שהחלק של היחס המייצג את גילו של אלון הוא 11/18, הגיל הנוכחי של אלון הוא 11/18*162 = <<11/18*162=99>>99
+אם אלון כרגע בן 99, בעוד 10 שנים הוא יהיה בן 99+10 = <<99+10=109>>109
+#### 109",109,109,109,True,True,True,7 + 11 = 18，7/18 = 7/18 × 162 = 63，11/18 = 11/18 × 162 = 99，99 + 10 = 109。,valid,marker,True,,zh,terse,7 + 11 = 18，7/18 = 7/18 × 162 = 63，11/18 = 11/18 × 162 = 99，99 + 10 = 109。,0.8,0.7,0.25,0,0,"{""he"": 0, ""en"": 0, ""zh"": 0, ""other"": 0}",,False,,na,,,,,,,8,8,8,1.0,"[""11/18"", ""7"", ""10"", ""11"", ""18"", ""99"", ""109"", ""162""]","[""11/18"", ""7"", ""10"", ""11"", ""18"", ""99"", ""109"", ""162""]",[],198,0.875,False,0.26262626262626265,True,True,0.125,-1,4,4,False,,True
+2,train,"הגילים של דני ואלון הם ביחס של 7:11. אם סך הגילים שלהם כעת הוא 162, חשבו את הגיל של אלון בעוד 10 שנים.",@cf/meta/llama-3.3-70b-instruct-fp8-fast,EQ,,"סך היחס המייצג את הגילאים שלהם הוא 7+11= <<7+11=18>>18
+מכיוון שהחלק של היחס המייצג את גילו של אלון הוא 11/18, הגיל הנוכחי של אלון הוא 11/18*162 = <<11/18*162=99>>99
+אם אלון כרגע בן 99, בעוד 10 שנים הוא יהיה בן 99+10 = <<99+10=109>>109
+#### 109","7 + 11 = 18
+162 / 18 = 9
+11 × 9 = 99
+99 + 10 = 109
+\boxed{109}",,stop,488,38,,1.659,,C:\Users\shaya\OneDrive\שולחן העבודה\מודלי שפה גדולים\פרויקט מעשי\LLM_Final_Project\results\@cf_meta_llama-3.3-70b-instruct-fp8-fast_train_run1\raw.jsonl,train,0,"7 + 11 = 18
+162 / 18 = 9
+11 × 9 = 99
+99 + 10 = 109
+\boxed{109}",False,False,526,,False,,math-verify,"סך היחס המייצג את הגילאים שלהם הוא 7+11= <<7+11=18>>18
+מכיוון שהחלק של היחס המייצג את גילו של אלון הוא 11/18, הגיל הנוכחי של אלון הוא 11/18*162 = <<11/18*162=99>>99
+אם אלון כרגע בן 99, בעוד 10 שנים הוא יהיה בן 99+10 = <<99+10=109>>109
+#### 109",109,109,109,True,True,True,"7 + 11 = 18
+162 / 18 = 9
+11 × 9 = 99
+99 + 10 = 109",valid,marker,True,,,equations,"7 + 11 = 18
+162 / 18 = 9
+11 × 9 = 99
+99 + 10 = 109",0.8,0.7,0.25,,,,,,,,,,,0.0,True,,4,8,6,0.75,"[""11/18"", ""7"", ""10"", ""11"", ""18"", ""99"", ""109"", ""162""]","[""7"", ""10"", ""11"", ""18"", ""99"", ""109""]","[""11/18"", ""162""]",,,,,,,,,,,,,True
+2,train,"הגילים של דני ואלון הם ביחס של 7:11. אם סך הגילים שלהם כעת הוא 162, חשבו את הגיל של אלון בעוד 10 שנים.",@cf/meta/llama-3.3-70b-instruct-fp8-fast,DIRECT,,"סך היחס המייצג את הגילאים שלהם הוא 7+11= <<7+11=18>>18
+מכיוון שהחלק של היחס המייצג את גילו של אלון הוא 11/18, הגיל הנוכחי של אלון הוא 11/18*162 = <<11/18*162=99>>99
+אם אלון כרגע בן 99, בעוד 10 שנים הוא יהיה בן 99+10 = <<99+10=109>>109
+#### 109",\boxed{83},,stop,443,6,,0.897,,C:\Users\shaya\OneDrive\שולחן העבודה\מודלי שפה גדולים\פרויקט מעשי\LLM_Final_Project\results\@cf_meta_llama-3.3-70b-instruct-fp8-fast_train_run1\raw.jsonl,train,0,\boxed{83},False,False,449,,False,,math-verify,"סך היחס המייצג את הגילאים שלהם הוא 7+11= <<7+11=18>>18
+מכיוון שהחלק של היחס המייצג את גילו של אלון הוא 11/18, הגיל הנוכחי של אלון הוא 11/18*162 = <<11/18*162=99>>99
+אם אלון כרגע בן 99, בעוד 10 שנים הוא יהיה בן 99+10 = <<99+10=109>>109
+#### 109",83,83,109,False,False,True,,valid,marker,True,,,direct,,0.8,0.7,0.25,,,,,,,,,,,,,True,0,,,,,,,,,,,,,,,,,,,True
