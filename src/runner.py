@@ -12,6 +12,7 @@ import argparse
 import glob
 import json
 import os
+import time
 from pathlib import Path
 
 import pandas as pd
@@ -59,12 +60,14 @@ def call_model(provider, model, messages):
         body["chat_template_kwargs"] = {"enable_thinking": False}
     for attempt in range(RETRIES + 1):
         try:
+            start = time.perf_counter()  # per attempt: retries are not counted
             r = requests.post(
                 url,
                 headers={"Authorization": f"Bearer {key}"},
                 json=body,
                 timeout=300,
             )
+            latency = time.perf_counter() - start  # includes network and provider queue
             r.raise_for_status()
             data = r.json()
             choice = data["choices"][0]
@@ -76,6 +79,10 @@ def call_model(provider, model, messages):
                 "finish_reason": choice["finish_reason"],  # "length" = truncated
                 "input_tokens": data["usage"]["prompt_tokens"],
                 "output_tokens": data["usage"]["completion_tokens"],
+                # None if the provider does not report it.
+                "reasoning_tokens": (data["usage"].get("completion_tokens_details")
+                                     or {}).get("reasoning_tokens"),
+                "latency_sec": round(latency, 3),
                 "error": None,
             }
         except (requests.RequestException, KeyError, ValueError) as e:
