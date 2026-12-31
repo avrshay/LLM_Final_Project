@@ -52,6 +52,8 @@ def build_messages(cfg, cond, question):
 
 def endpoints(provider):
     """Return [(url, key), ...] of the provider's OpenAI-compatible chat endpoint."""
+    if provider == "ollama":  # a local server (e.g. inside Colab); no real key
+        return [("http://localhost:11434/v1/chat/completions", "ollama")]
     found = []
     suffix, n = "", 1
     while True:
@@ -131,7 +133,7 @@ def call_model(provider, model, messages):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--provider", required=True, choices=["groq", "cloudflare"])
+    parser.add_argument("--provider", required=True, choices=["groq", "cloudflare", "ollama"])
     parser.add_argument("--model", required=True)
     parser.add_argument("--split", required=True, choices=["train", "test", "excluded"])
     parser.add_argument("--limit", type=int, help="first N items only (pilot: 20)")
